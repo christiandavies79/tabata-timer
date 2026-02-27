@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+    <title>Tabata Timer</title>
+    <meta name="description" content="High-intensity interval training timer with customizable phases">
+
+    <!-- PWA -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0f1923">
+
+    <!-- iOS PWA Support -->
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Tabata">
+    <link rel="apple-touch-icon" href="icon-512.png">
+
+    <!-- Prevent iOS zoom on input focus -->
+    <meta name="format-detection" content="telephone=no">
+
+    <link rel="icon" href="favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Install Banner -->
+    <div id="install-banner" class="install-banner hidden">
+        <div class="install-content">
+            <span class="install-text">Install Tabata Timer for the best experience</span>
+            <div class="install-actions">
+                <button id="install-btn" class="btn btn-install">Install</button>
+                <button id="install-dismiss" class="btn btn-dismiss">✕</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="app-container">
+        <header class="app-header">
+            <h1>⏱ Tabata</h1>
+        </header>
+
+        <!-- Settings Panel -->
+        <div id="settings-panel" class="settings-panel">
+            <div class="setting-row">
+                <label for="warmup">Warm Up</label>
+                <div class="setting-control">
+                    <button class="adj-btn" data-target="warmup" data-delta="-5">−5</button>
+                    <input type="number" id="warmup" value="10" min="0" max="300" inputmode="numeric">
+                    <button class="adj-btn" data-target="warmup" data-delta="5">+5</button>
+                    <span class="unit">sec</span>
+                </div>
+            </div>
+            <div class="setting-row">
+                <label for="exercise">Exercise</label>
+                <div class="setting-control">
+                    <button class="adj-btn" data-target="exercise" data-delta="-5">−5</button>
+                    <input type="number" id="exercise" value="20" min="1" max="300" inputmode="numeric">
+                    <button class="adj-btn" data-target="exercise" data-delta="5">+5</button>
+                    <span class="unit">sec</span>
+                </div>
+            </div>
+            <div class="setting-row">
+                <label for="rest">Rest</label>
+                <div class="setting-control">
+                    <button class="adj-btn" data-target="rest" data-delta="-5">−5</button>
+                    <input type="number" id="rest" value="10" min="1" max="300" inputmode="numeric">
+                    <button class="adj-btn" data-target="rest" data-delta="5">+5</button>
+                    <span class="unit">sec</span>
+                </div>
+            </div>
+            <div class="setting-row">
+                <label for="sets">Sets</label>
+                <div class="setting-control">
+                    <button class="adj-btn" data-target="sets" data-delta="-1">−1</button>
+                    <input type="number" id="sets" value="8" min="1" max="50" inputmode="numeric">
+                    <button class="adj-btn" data-target="sets" data-delta="1">+1</button>
+                    <span class="unit">×</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Timer Display -->
+        <div id="timer-display" class="timer-display">
+            <div id="phase-label" class="phase-label">Ready</div>
+            <div id="time-display" class="time-digits">00:00</div>
+            <div id="set-display" class="set-info">—</div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="progress-container">
+            <div id="progress-bar" class="progress-bar"></div>
+        </div>
+
+        <!-- Controls -->
+        <div class="controls">
+            <button id="start-btn" class="btn btn-primary btn-large">▶ START</button>
+            <button id="pause-btn" class="btn btn-secondary hidden">⏸ PAUSE</button>
+            <button id="resume-btn" class="btn btn-primary hidden">▶ RESUME</button>
+            <button id="reset-btn" class="btn btn-danger hidden">⏹ RESET</button>
+        </div>
+
+        <!-- iOS Install Instructions -->
+        <div id="ios-install-hint" class="ios-install-hint hidden">
+            <p>To install: tap <strong>Share</strong> <span class="share-icon">⬆</span> then <strong>"Add to Home
+                    Screen"</strong></p>
+            <button id="ios-dismiss" class="btn btn-dismiss-small">Got it</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
